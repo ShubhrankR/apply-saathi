@@ -1,50 +1,49 @@
 # Apply Saathi
 
-Open-source Chrome extension (Manifest V3, should also work in Edge) that fills job application forms and attaches the right resume, so each application takes about 1 minute instead of 10–15.
+A React dashboard for one person's job search, built on the files career-ops keeps on their laptop. The owner is an Angular developer learning React, so this repo is also a course: **teach while building**.
+
+The earlier browser-extension plan is in `docs/archive/`. Don't follow it.
 
 ## Hard rules
 
-- **Never auto-submit.** The user always reviews the form and clicks Submit.
-- **Data stays in the browser only** (`chrome.storage`). No server, no accounts, no analytics.
-- **Never commit real personal data**, resumes, phone numbers or salary figures.
+- **This repo is public. Never commit real data**: no real applications, companies applied to, names, contact details, salaries or resumes. That includes tests, screenshots, comments and commit messages.
+- **Never write to career-ops.** The server only reads its files.
+- Real data comes only from `CAREER_OPS_DIR` in `.env`, which is gitignored. When it isn't set, use the fake data in `fixtures/`.
+- The server listens on localhost only. Send the browser just the fields a page needs.
+- Work on feature branches. **Ask before every commit and every push.**
 
-## Supported hiring sites
+## The app
 
-- First: Greenhouse, Lever, Ashby
-- Later: Workday
+Vite + React + TypeScript, with a small Node server.
 
-## India-focused fields
+| Page | Shows |
+|---|---|
+| Tracker | All applications |
+| Today | New jobs from the latest scan |
+| Follow-ups | Who to follow up with, and when |
+| Job detail | One job and its report |
 
-- Current and expected CTC
-- Notice period, last working day, notice buyout
-- Relocation
-- Work authorization / visa sponsorship by country
+- `src/`: the React app
+- `server/`: read-only JSON API on 127.0.0.1:3001. Vite forwards `/api` to it
+- `shared/`: types used by both
+- `fixtures/`: fake data in the same format as career-ops
 
-## Stack
+Commands: `npm run dev`, `npm test`, `npm run lint`, `npm run build`.
 
-- TypeScript
-- Angular for the profile/tracker UI
-- Plain TypeScript content scripts for form filling
-- One adapter per hiring site, so contributors can add more
+## Learning path
 
-## Testing
+One step at a time. Don't use a later step's tools early.
 
-Tests run against saved sample HTML forms with fake data.
+1. Tracker table: components, props, JSX, lists **(current)**
+2. Filters and sorting: `useState`, controlled inputs, derived state
+3. Data loading: `useEffect`, `fetch`, loading and error states, then TanStack Query
+4. React Router
+5. Context and custom hooks
+6. `useMemo` and `React.memo`
+7. Vitest and React Testing Library
 
-## Not in v1
+## How to teach
 
-- Auto-submit
-- LinkedIn/Naukri automation
-- CAPTCHA handling
-- AI-written answers
-
-## Build order
-
-1. Job finder + shortlist from public Greenhouse/Lever/Ashby job board APIs
-2. Extension autofill for Greenhouse and Lever
-3. Ashby, then Workday
-4. Gmail reply tracking
-
-## Workflow
-
-Work on feature branches and open PRs. Don't push straight to `main`.
+- Explain each new React concept briefly, and compare it to the Angular equivalent.
+- Leave one small exercise per step for the owner to write. Don't write the solution; give hints if asked.
+- Review their code before starting the next step.
