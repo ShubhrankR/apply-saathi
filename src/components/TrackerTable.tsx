@@ -1,4 +1,5 @@
 import type { Application } from '../../shared/application.ts'
+import {StatusBadge} from './StatusBadge.tsx'
 
 interface TrackerTableProps {
   applications: Application[]
@@ -28,7 +29,7 @@ export function TrackerTable({ applications }: TrackerTableProps) {
               <th scope="row">{application.company}</th>
               <td>{application.role}</td>
               <td>{application.location ?? '—'}</td>
-              <td>{application.status}</td>
+              <td><StatusBadge status={application.status} /></td>
               <td className="date">{application.date}</td>
               <td>{application.source ?? '—'}</td>
             </tr>

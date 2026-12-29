@@ -65,3 +65,34 @@ tbody tr {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+/* Status badges: class names come from STATUS_CLASS in StatusBadge.tsx */
+[class^='status-'] {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-evaluated {
+  color: light-dark(#5b3fa8, #b9a5f5);
+}
+
+.status-applied {
+  color: light-dark(#1f5fae, #8bbcf7);
+}
+
+.status-interview {
+  color: light-dark(#8a5300, #f0bd6a);
+}
+
+.status-offer {
+  color: light-dark(#17663a, #7ddba3);
+}
+
+.status-rejected {
+  color: light-dark(#b02a2a, #f59a9a);
+}
+
+.status-skip,
+.status-default {
+  color: var(--muted);
+}
