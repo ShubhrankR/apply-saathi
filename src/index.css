@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1d2433, #e6e9f0);
+  --muted: light-dark(#5b6475, #a0a9ba);
+  --page: light-dark(#f6f7f9, #14171d);
+  --surface: light-dark(#ffffff, #1c2028);
+  --line: light-dark(#dfe3ea, #313743);
+
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.summary {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status badges: class names come from STATUS_CLASS in StatusBadge.tsx */
+[class^='status-'] {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-evaluated {
+  color: light-dark(#5b3fa8, #b9a5f5);
+}
+
+.status-applied {
+  color: light-dark(#1f5fae, #8bbcf7);
+}
+
+.status-interview {
+  color: light-dark(#8a5300, #f0bd6a);
+}
+
+.status-offer {
+  color: light-dark(#17663a, #7ddba3);
+}
+
+.status-rejected {
+  color: light-dark(#b02a2a, #f59a9a);
+}
+
+.status-skip,
+.status-default {
+  color: var(--muted);
+}
